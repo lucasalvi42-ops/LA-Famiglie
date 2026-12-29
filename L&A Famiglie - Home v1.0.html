@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="L&A Famiglie">
+    <meta name="theme-color" content="#0b1120">
+    <title>L&amp;A Famiglie • Comunicazioni &amp; Colloqui</title>
+    <style>
+        :root {
+            --bg-main: #0b1120;
+            --bg-card: #111a2e;
+            --bg-card-alt: #0d1526;
+            --bg-input: #090f1d;
+            --border: #1e2d4a;
+            --border-strong: #2d426a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-soft: #64748b;
+            --emerald: #10b981;
+            --emerald-light: #34d399;
+            --emerald-dark: #059669;
+            --emerald-bg: rgba(16, 185, 129, 0.14);
+            --amber: #f59e0b;
+            --amber-bg: rgba(245, 158, 11, 0.14);
+            --radius: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.45;
+            overflow-x: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .brand-logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #34d399, #059669);
+            color: #062118;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+        }
+
+        .brand-logo.sm {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        /* Schermata Home */
+        .home-screen {
+            min-height: 100dvh;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: max(28px, env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 22px;
+        }
+
+        .home-hero {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .home-hero h1 {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+        }
+
+        .home-hero p {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        @media (max-width: 520px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .portal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            padding: 26px 18px;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 12px;
+            min-height: 175px;
+            transition: transform 0.08s ease, border-color 0.15s ease;
+        }
+
+        .portal-card:active {
+            transform: scale(0.98);
+        }
+
+        .portal-card.primary {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(17, 26, 46, 0.98));
+            border-color: rgba(52, 211, 153, 0.55);
+        }
+
+        .portal-card-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-strong);
+        }
+
+        .portal-card.primary .portal-card-icon {
+            background: var(--emerald-bg);
+            border-color: rgba(16, 185, 129, 0.45);
+        }
+
+        .portal-card-title {
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .portal-card-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Header sezioni interne */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(17, 26, 46, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding-top: max(12px, env(safe-area-inset-top));
+        }
+
+        .header-inner {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 0 14px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .brand-text h1 {
+            font-size: 17px;
+            font-weight: 900;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .brand-text p {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--emerald-light);
+            margin-top: 2px;
+        }
+
+        .btn-back {
+            background: #17233b;
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            padding: 7px 11px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Contenuto principale */
+        .app-main {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .card.highlight {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), var(--bg-card));
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .empty-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: var(--bg-card-alt);
+            border: 1px solid var(--border-strong);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--emerald-light);
+            background: var(--emerald);
+            color: #052016;
+            font-size: 15px;
+            font-weight: 900;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.08s ease;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .status-note {
+            font-size: 12px;
+            color: #a7f3d0;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .info-list li {
+            font-size: 13px;
+            color: #cbd5e1;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .info-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald-light);
+            margin-top: 6px;
+            flex-shrink: 0;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-soft);
+            margin-top: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HOME: L&A FAMIGLIE -->
+    <section id="home-screen" class="home-screen">
+        <div class="home-hero">
+            <div class="brand-logo" aria-hidden="true">L&amp;A</div>
+            <h1>L&amp;A Famiglie</h1>
+            <p>Portale comunicazioni e colloqui con la società</p>
+        </div>
+
+        <div class="portal-grid">
+            <button type="button" id="btn-open-avvisi" class="portal-card">
+                <div class="portal-card-icon" aria-hidden="true">&#128226;</div>
+                <div class="portal-card-title">Bacheca Avvisi</div>
+                <div class="portal-card-sub">Comunicazioni e aggiornamenti per le famiglie</div>
+            </button>
+
+            <button type="button" id="btn-open-colloqui" class="portal-card primary">
+                <div class="portal-card-icon" aria-hidden="true">&#128197;</div>
+                <div class="portal-card-title">Prenotazione Colloqui</div>
+                <div class="portal-card-sub">Fissa un appuntamento con il Responsabile Tecnico</div>
+            </button>
+        </div>
+
+        <footer>L&amp;A Famiglie • Area dedicata ai genitori</footer>
+    </section>
+
+    <!-- SEZIONE 1: BACHECA AVVISI -->
+    <div id="view-avvisi" class="hidden">
+        <header class="app-header">
+            <div class="header-inner">
+                <div class="brand">
+                    <button type="button" class="btn-back" data-go-home="1">&#8249; Home</button>
+                    <div class="brand-logo sm" aria-hidden="true">L&amp;A</div>
+                    <div class="brand-text">
+                        <h1>Bacheca Avvisi</h1>
+                        <p>L&amp;A Famiglie</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="card empty-state">
+                <div class="empty-icon" aria-hidden="true">&#128204;</div>
+                <div class="card-title">Nessun avviso al momento</div>
+                <div class="card-subtitle">Qui verranno pubblicate le comunicazioni ufficiali per le famiglie. Controlla questa pagina per futuri aggiornamenti.</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- SEZIONE 2: PRENOTAZIONE COLLOQUI -->
+    <div id="view-colloqui" class="hidden">
+        <header class="app-header">
+            <div class="header-inner">
+                <div class="brand">
+                    <button type="button" class="btn-back" data-go-home="1">&#8249; Home</button>
+                    <div class="brand-logo sm" aria-hidden="true">L&amp;A</div>
+                    <div class="brand-text">
+                        <h1>Prenotazione Colloqui</h1>
+                        <p>L&amp;A Famiglie</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="card highlight" style="text-align: center;">
+                <div class="card-title">Prenota un Colloquio</div>
+                <div class="card-subtitle">Scegli il giorno e la fascia oraria disponibili sul calendario ufficiale. Riceverai la conferma automatica via email.</div>
+                <div style="margin-top: 16px;">
+                    <a id="btn-book-calendar" href="https://calendar.app.google/m313rM4dG1YsVFVy9" target="_blank" rel="noopener" class="btn-primary">
+                        Prenota con il Responsabile Tecnico &#8599;
+                    </a>
+                </div>
+                <div class="status-note">Agenda collegata: si aprirà in una nuova scheda con Google Calendar.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Come funziona</div>
+                <ul class="info-list">
+                    <li><span class="info-dot"></span><span>Seleziona uno degli orari liberi mostrati nella pagina di prenotazione.</span></li>
+                    <li><span class="info-dot"></span><span>Inserisci nome, cognome, email e i dati richiesti per confermare l'incontro.</span></li>
+                    <li><span class="info-dot"></span><span>Se non vedi subito l'email di conferma, controlla anche la cartella Spam o Promozioni.</span></li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var home = document.getElementById('home-screen');
+            var avvisi = document.getElementById('view-avvisi');
+            var colloqui = document.getElementById('view-colloqui');
+
+            function showView(target) {
+                home.classList.add('hidden');
+                avvisi.classList.add('hidden');
+                colloqui.classList.add('hidden');
+                target.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+
+            document.getElementById('btn-open-avvisi').addEventListener('click', function () {
+                showView(avvisi);
+            });
+
+            document.getElementById('btn-open-colloqui').addEventListener('click', function () {
+                showView(colloqui);
+            });
+
+            var backButtons = document.querySelectorAll('[data-go-home]');
+            for (var i = 0; i < backButtons.length; i++) {
+                backButtons[i].addEventListener('click', function () {
+                    showView(home);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
