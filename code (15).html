@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="L&A Famiglie">
+    <meta name="theme-color" content="#0b1120">
+    <title>L&amp;A Famiglie • Comunicazioni &amp; Colloqui</title>
+    <style>
+        :root {
+            --bg-main: #0b1120;
+            --bg-card: #111a2e;
+            --bg-card-alt: #0d1526;
+            --bg-input: #090f1d;
+            --border: #1e2d4a;
+            --border-strong: #2d426a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-soft: #64748b;
+            --emerald: #10b981;
+            --emerald-light: #34d399;
+            --emerald-bg: rgba(16, 185, 129, 0.14);
+            --amber: #f59e0b;
+            --amber-bg: rgba(245, 158, 11, 0.14);
+            --danger-bg: rgba(239, 68, 68, 0.14);
+            --danger-border: rgba(248, 113, 113, 0.5);
+            --radius: 16px;
+            --radius-sm: 12px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        html, body {
+            width: 100%; min-height: 100%;
+            background: var(--bg-main); color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.45; overflow-x: hidden;
+        }
+        .hidden { display: none !important; }
+
+        .brand-logo {
+            width: 56px; height: 56px; border-radius: 16px;
+            background: linear-gradient(135deg, #34d399, #059669); color: #062118;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 900; font-size: 20px; flex-shrink: 0;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28);
+        }
+        .brand-logo.sm { width: 40px; height: 40px; border-radius: 12px; font-size: 15px; }
+
+        .home-screen {
+            min-height: 100dvh; max-width: 600px; margin: 0 auto;
+            padding: max(28px, env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+            display: flex; flex-direction: column; justify-content: center; gap: 22px;
+        }
+        .home-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .home-hero h1 { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; color: #fff; }
+        .home-hero p { font-size: 13px; color: var(--text-muted); font-weight: 600; }
+
+        .portal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        @media (max-width: 520px) { .portal-grid { grid-template-columns: 1fr; } }
+
+        .portal-card {
+            background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius);
+            padding: 26px 18px; color: var(--text-main); cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; gap: 12px; min-height: 175px;
+        }
+        .portal-card.primary {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(17, 26, 46, 0.98));
+            border-color: rgba(52, 211, 153, 0.55);
+        }
+        .portal-card-icon {
+            width: 54px; height: 54px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center; font-size: 26px;
+            background: var(--bg-card-alt); border: 1px solid var(--border-strong);
+        }
+        .portal-card-title { font-size: 18px; font-weight: 900; color: #fff; }
+        .portal-card-sub { font-size: 12px; color: var(--text-muted); }
+
+        .app-header {
+            position: sticky; top: 0; z-index: 30;
+            background: rgba(17, 26, 46, 0.96); backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding-top: max(12px, env(safe-area-inset-top));
+        }
+        .header-inner {
+            max-width: 640px; margin: 0 auto; padding: 0 14px 12px;
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        }
+        .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .brand-text h1 { font-size: 17px; font-weight: 900; line-height: 1.1; color: #fff; }
+        .brand-text p { font-size: 11px; font-weight: 600; color: var(--emerald-light); margin-top: 2px; }
+
+        .btn-back, .btn-ghost {
+            background: #17233b; color: var(--text-main); border: 1px solid var(--border-strong);
+            border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+        }
+
+        .app-main {
+            max-width: 640px; margin: 0 auto;
+            padding: 16px 14px calc(36px + env(safe-area-inset-bottom));
+            display: flex; flex-direction: column; gap: 14px;
+        }
+
+        .card {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+            padding: 18px 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+        }
+        .card.highlight {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), var(--bg-card));
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+        .card-title { font-size: 15px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; }
+        .card-subtitle { font-size: 13px; color: var(--text-muted); margin-top: 6px; }
+        .agenda-note { margin-top: 10px; font-size: 12px; color: var(--text-muted); text-align: center; font-weight: 600; }
+        .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; font-size: 13px; color: #cbd5e1; }
+        .info-list li { display: flex; align-items: flex-start; gap: 8px; }
+        .info-dot { color: var(--emerald-light); font-weight: 900; line-height: 1.4; }
+
+        .filters-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        @media (max-width: 480px) { .filters-grid { grid-template-columns: 1fr; } }
+        .field-label { display: block; font-size: 11px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 5px; }
+        .input, .select {
+            width: 100%; background: var(--bg-input); color: var(--text-main);
+            border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+            padding: 10px 12px; font-size: 14px; font-family: inherit;
+        }
+        .filter-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        .check-inline { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-muted); font-weight: 700; cursor: pointer; }
+
+        .notice-card { display: flex; flex-direction: column; gap: 10px; }
+        .notice-card.pinned { border-color: rgba(245, 158, 11, 0.65); background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), var(--bg-card)); }
+        .notice-card.archived { opacity: 0.72; border-style: dashed; }
+        .notice-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; font-weight: 800; }
+        .badge { padding: 3px 8px; border-radius: 999px; background: var(--bg-card-alt); border: 1px solid var(--border-strong); color: var(--text-muted); }
+        .badge.emerald { background: var(--emerald-bg); border-color: rgba(16, 185, 129, 0.45); color: var(--emerald-light); }
+        .badge.amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
+        .notice-title { font-size: 16px; font-weight: 900; color: #fff; }
+        .notice-body { font-size: 13px; color: #cbd5e1; white-space: pre-line; }
+        .notice-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+
+        .link-chip {
+            display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px;
+            background: var(--emerald-bg); border: 1px solid rgba(16, 185, 129, 0.45);
+            color: var(--emerald-light); font-size: 12px; font-weight: 800; text-decoration: none;
+        }
+        .btn-read, .btn-join, .btn-cancel-join {
+            padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-strong);
+            background: #17233b; color: #fff; font-size: 12px; font-weight: 800; cursor: pointer;
+        }
+        .btn-read.done { background: var(--emerald-bg); border-color: rgba(16, 185, 129, 0.55); color: var(--emerald-light); }
+        .btn-join { background: var(--emerald); border-color: var(--emerald-light); color: #052016; }
+        .btn-cancel-join { background: var(--danger-bg); border-color: var(--danger-border); color: #fca5a5; }
+
+        .join-box {
+            margin-top: 6px; padding: 12px; border-radius: var(--radius-sm);
+            background: var(--bg-card-alt); border: 1px solid var(--border-strong);
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .join-status { font-size: 12px; font-weight: 700; color: #a7f3d0; }
+        .join-msg { font-size: 12px; font-weight: 700; color: #a7f3d0; }
+        .join-msg.err { color: #fca5a5; }
+
+        .btn-primary {
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
+            padding: 13px 16px; border-radius: var(--radius-sm); border: 1px solid var(--emerald-light);
+            background: var(--emerald); color: #052016; font-size: 14px; font-weight: 900; text-decoration: none; cursor: pointer;
+        }
+        .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: #17233b; color: #fff; font-weight: 800; cursor: pointer; }
+        .status-box { text-align: center; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .error-text { color: #fca5a5; font-size: 13px; font-weight: 700; }
+        footer { text-align: center; font-size: 11px; color: var(--text-soft); margin-top: 6px; }
+    </style>
+</head>
+<body>
+
+    <section id="home-screen" class="home-screen">
+        <div class="home-hero">
+            <div class="brand-logo" aria-hidden="true">L&amp;A</div>
+            <h1>L&amp;A Famiglie</h1>
+            <p>Portale comunicazioni e colloqui con la società</p>
+        </div>
+
+        <div class="portal-grid">
+            <button type="button" id="btn-open-avvisi" class="portal-card">
+                <div class="portal-card-icon" aria-hidden="true">&#128226;</div>
+                <div class="portal-card-title">Bacheca Avvisi</div>
+                <div class="portal-card-sub">Comunicazioni, adesioni e presa visione</div>
+            </button>
+
+            <button type="button" id="btn-open-colloqui" class="portal-card primary">
+                <div class="portal-card-icon" aria-hidden="true">&#128197;</div>
+                <div class="portal-card-title">Prenotazione Colloqui</div>
+                <div class="portal-card-sub">Fissa un appuntamento con il Responsabile Tecnico</div>
+            </button>
+        </div>
+
+        <footer>L&amp;A Famiglie • Area dedicata ai genitori</footer>
+    </section>
+
+    <div id="view-avvisi" class="hidden">
+        <header class="app-header">
+            <div class="header-inner">
+                <div class="brand">
+                    <button type="button" class="btn-back" data-go-home="1">&#8249; Home</button>
+                    <div class="brand-logo sm" aria-hidden="true">L&amp;A</div>
+                    <div class="brand-text">
+                        <h1>Bacheca Avvisi</h1>
+                        <p>L&amp;A Famiglie</p>
+                    </div>
+                </div>
+                <button type="button" id="btn-refresh-avvisi" class="btn-ghost">Aggiorna</button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="card">
+                <label class="field-label" for="filter-search">Ricerca rapida</label>
+                <input type="search" id="filter-search" class="input" placeholder="Cerca torneo, campo, convocazione, verbale...">
+
+                <div class="filters-grid">
+                    <div>
+                        <label class="field-label" for="filter-categoria">Categoria</label>
+                        <select id="filter-categoria" class="select">
+                            <option value="TUTTI">Tutti</option>
+                            <option value="Piccoli Amici">Piccoli Amici</option>
+                            <option value="Primi Calci">Primi Calci</option>
+                            <option value="Pulcini">Pulcini</option>
+                            <option value="Esordienti">Esordienti</option>
+                            <option value="Under 15">Under 15</option>
+                            <option value="Under 19">Under 19</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="field-label" for="filter-tipo">Tipo</label>
+                        <select id="filter-tipo" class="select">
+                            <option value="TUTTI">Tutti i tipi</option>
+                            <option value="Convocazioni">Convocazioni</option>
+                            <option value="Allenamenti">Allenamenti</option>
+                            <option value="Verbali">Verbali</option>
+                            <option value="Documenti di formazione">Documenti di formazione</option>
+                            <option value="Avvisi">Avvisi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filter-foot">
+                    <div style="display:flex;gap:14px;flex-wrap:wrap;">
+                        <label class="check-inline"><input type="checkbox" id="filter-unread"> Solo da leggere</label>
+                        <label class="check-inline"><input type="checkbox" id="filter-archived"> Mostra archiviati</label>
+                    </div>
+                    <span id="avvisi-count" style="font-size:12px;color:var(--text-muted);font-weight:700;"></span>
+                </div>
+            </div>
+
+            <div id="avvisi-status" class="card status-box">
+                <div class="card-subtitle">Caricamento avvisi in corso...</div>
+            </div>
+            <div id="avvisi-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </main>
+    </div>
+
+    <div id="view-colloqui" class="hidden">
+        <header class="app-header">
+            <div class="header-inner">
+                <div class="brand">
+                    <button type="button" class="btn-back" data-go-home="1">&#8249; Home</button>
+                    <div class="brand-logo sm" aria-hidden="true">L&amp;A</div>
+                    <div class="brand-text">
+                        <h1>Prenotazione Colloqui</h1>
+                        <p>L&amp;A Famiglie</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="app-main">
+            <div class="card highlight" style="text-align:center;">
+                <div class="card-title">Prenota un Colloquio</div>
+                <div class="card-subtitle">Scegli il giorno e la fascia oraria disponibili sul calendario ufficiale. Riceverai la conferma automatica via email.</div>
+                <div style="margin-top:16px;">
+                    <a href="https://calendar.app.google/m313rM4dG1YsVFVy9" target="_blank" rel="noopener" class="btn-primary">
+                        Prenota con il Responsabile Tecnico &#8599;
+                    </a>
+                </div>
+                <div class="agenda-note">Agenda collegata: si aprirà in una nuova scheda con Google Calendar.</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" style="text-align:left;">Come funziona</div>
+                <ul class="info-list">
+                    <li><span class="info-dot">&#8226;</span><span>Seleziona uno degli orari liberi mostrati nella pagina di prenotazione.</span></li>
+                    <li><span class="info-dot">&#8226;</span><span>Inserisci nome, cognome, email e i dati richiesti per confermare l'incontro.</span></li>
+                    <li><span class="info-dot">&#8226;</span><span>Se non vedi subito l'email di conferma, controlla anche la cartella Spam o Promozioni.</span></li>
+                </ul>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzIJ97u9eAhSRkIs7rhlrIoeppsIm3bn-DAuJIU5ld3ACq0sthT-EUZ8_3Tw95Vdzma/exec';
+            var CACHE_KEY = 'la_famiglie_avvisi_cache_v10';
+            var READ_KEY = 'la_famiglie_read_ids_v1';
+            var JOINS_KEY = 'la_famiglie_joins_v1';
+
+            var state = { items: [], readIds: [], joins: {} };
+
+            function showView(name) {
+                var home = document.getElementById('home-screen');
+                var avvisi = document.getElementById('view-avvisi');
+                var colloqui = document.getElementById('view-colloqui');
+                if (home) home.classList.add('hidden');
+                if (avvisi) avvisi.classList.add('hidden');
+                if (colloqui) colloqui.classList.add('hidden');
+
+                if (name === 'avvisi' && avvisi) avvisi.classList.remove('hidden');
+                else if (name === 'colloqui' && colloqui) colloqui.classList.remove('hidden');
+                else if (home) home.classList.remove('hidden');
+                try { window.scrollTo(0, 0); } catch (e) {}
+            }
+
+            function safeGet(key, fallback) {
+                try {
+                    var raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) { return fallback; }
+            }
+
+            function safeSet(key, val) {
+                try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+            }
+
+            try {
+                var rIds = safeGet(READ_KEY, []);
+                state.readIds = Array.isArray(rIds) ? rIds : [];
+                var jObj = safeGet(JOINS_KEY, {});
+                state.joins = (jObj && typeof jObj === 'object') ? jObj : {};
+            } catch (e) {}
+
+            function itemKey(it) {
+                var id = String((it && it.id) || '').trim();
+                if (id) return id;
+                return [String((it && it.titolo) || '').trim(), String((it && it.data) || '').trim()].join('|');
+            }
+
+            function isRead(it) {
+                var key = itemKey(it);
+                return state.readIds.indexOf(key) !== -1 || (it && it.id && state.readIds.indexOf(String(it.id)) !== -1);
+            }
+
+            function getJoin(it) {
+                var key = itemKey(it);
+                return state.joins[key] || (it && it.id ? state.joins[String(it.id)] : null) || null;
+            }
+
+            function setJoin(it, info) {
+                state.joins[itemKey(it)] = info;
+                safeSet(JOINS_KEY, state.joins);
+            }
+
+            function clearJoin(it) {
+                delete state.joins[itemKey(it)];
+                if (it && it.id) delete state.joins[String(it.id)];
+                safeSet(JOINS_KEY, state.joins);
+            }
+
+            function toBool(v) {
+                if (typeof v === 'boolean') return v;
+                return String(v || '').trim().toUpperCase() === 'TRUE';
+            }
+
+            function safeUrl(url) {
+                if (!url) return '';
+                var t = String(url).trim();
+                return /^https:\/\//i.test(t) ? t : '';
+            }
+
+            function escapeHtml(str) {
+                return String(str).replace(/[&<>"']/g, function (m) {
+                    return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+                });
+            }
+
+            function setStatus(html) {
+                var box = document.getElementById('avvisi-status');
+                if (!box) return;
+                if (!html) { box.classList.add('hidden'); return; }
+                box.classList.remove('hidden');
+                box.innerHTML = html;
+            }
+
+            function postApi(payload) {
+                return fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                }).then(function (r) { return r.json(); });
+            }
+
+            function fetchAvvisi(force) {
+                var cached = safeGet(CACHE_KEY, null);
+                if (cached && Array.isArray(cached.items) && !state.items.length) {
+                    state.items = cached.items;
+                    renderAvvisi();
+                }
+                if (!state.items.length || force) {
+                    setStatus('<div class="card-subtitle">Caricamento avvisi in corso...</div>');
+                }
+                fetch(APPS_SCRIPT_URL + '?action=list&_=' + Date.now(), { cache: 'no-store' })
+                    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                    .then(function (data) {
+                        if (!data || !data.ok) throw new Error('Errore dati');
+                        state.items = Array.isArray(data.items) ? data.items : [];
+                        safeSet(CACHE_KEY, { ts: Date.now(), items: state.items });
+                        setStatus('');
+                        renderAvvisi();
+                    })
+                    .catch(function () {
+                        var fallback = state.items.length ? state.items : (cached && cached.items);
+                        if (fallback && fallback.length) {
+                            state.items = fallback;
+                            renderAvvisi();
+                            setStatus('<div class="error-text">Connessione assente: mostro gli ultimi avvisi salvati.</div><button type="button" class="btn-sm" id="btn-retry">Riprova</button>');
+                        } else {
+                            setStatus('<div class="error-text">Impossibile caricare la bacheca.</div><button type="button" class="btn-sm" id="btn-retry">Riprova</button>');
+                        }
+                    });
+            }
+
+            function renderAvvisi() {
+                try {
+                    var qEl = document.getElementById('filter-search');
+                    var catEl = document.getElementById('filter-categoria');
+                    var tipoEl = document.getElementById('filter-tipo');
+                    var unreadEl = document.getElementById('filter-unread');
+                    var archEl = document.getElementById('filter-archived');
+                    var listEl = document.getElementById('avvisi-list');
+                    var countEl = document.getElementById('avvisi-count');
+                    if (!listEl) return;
+
+                    var q = qEl ? qEl.value.trim().toLowerCase() : '';
+                    var cat = catEl ? catEl.value : 'TUTTI';
+                    var tipo = tipoEl ? tipoEl.value : 'TUTTI';
+                    var onlyUnread = unreadEl ? unreadEl.checked : false;
+                    var showArch = archEl ? archEl.checked : false;
+
+                    var filtered = state.items.filter(function (it) {
+                        if (!showArch && toBool(it.archiviato)) return false;
+                        if (cat !== 'TUTTI' && it.categoria !== cat && it.categoria !== 'Tutti') return false;
+                        if (tipo !== 'TUTTI' && it.tipo !== tipo) return false;
+                        if (onlyUnread && isRead(it)) return false;
+                        if (q) {
+                            var hay = [it.titolo, it.testo, it.categoria, it.tipo, it.autore].join(' ').toLowerCase();
+                            if (hay.indexOf(q) === -1) return false;
+                        }
+                        return true;
+                    });
+
+                    filtered.sort(function (a, b) {
+                        var pa = toBool(a.in_evidenza), pb = toBool(b.in_evidenza);
+                        if (pa !== pb) return pa ? -1 : 1;
+                        return String(b.data || '').localeCompare(String(a.data || ''));
+                    });
+
+                    if (countEl) countEl.textContent = filtered.length + ' avvisi';
+                    listEl.innerHTML = '';
+
+                    if (!filtered.length) {
+                        listEl.innerHTML = '<div class="card status-box"><div class="card-title">Nessun avviso trovato</div><div class="card-subtitle">Prova a cambiare filtri o ricerca.</div></div>';
+                        return;
+                    }
+
+                    filtered.forEach(function (it) {
+                        try {
+                            var k = itemKey(it);
+                            var pinned = toBool(it.in_evidenza);
+                            var archived = toBool(it.archiviato);
+                            var showReadBtn = toBool(it.richiedi_lettura);
+                            var showJoinBtn = toBool(it.richiedi_adesione);
+                            var read = isRead(it);
+                            var existingJoin = getJoin(it);
+
+                            var card = document.createElement('article');
+                            card.className = 'card notice-card' + (pinned ? ' pinned' : '') + (archived ? ' archived' : '');
+
+                            var meta = document.createElement('div');
+                            meta.className = 'notice-meta';
+                            if (pinned) meta.innerHTML += '<span class="badge amber">In evidenza</span>';
+                            if (archived) meta.innerHTML += '<span class="badge">Archiviato</span>';
+                            meta.innerHTML += '<span class="badge emerald">' + escapeHtml(it.categoria || 'Tutti') + '</span>';
+                            meta.innerHTML += '<span class="badge">' + escapeHtml(it.tipo || 'Avvisi') + '</span>';
+                            meta.innerHTML += '<span class="badge">' + escapeHtml(it.data || '') + '</span>';
+
+                            var title = document.createElement('h2');
+                            title.className = 'notice-title';
+                            title.textContent = it.titolo || '';
+
+                            var body = document.createElement('p');
+                            body.className = 'notice-body';
+                            body.textContent = it.testo || '';
+
+                            var actions = document.createElement('div');
+                            actions.className = 'notice-actions';
+
+                            var url = safeUrl(it.allegato_url);
+                            if (url) {
+                                var a = document.createElement('a');
+                                a.className = 'link-chip';
+                                a.href = url;
+                                a.target = '_blank';
+                                a.rel = 'noopener noreferrer';
+                                a.textContent = (it.allegato_label || 'Apri link / modulo') + ' ↗';
+                                actions.appendChild(a);
+                            }
+
+                            if (showReadBtn) {
+                                var readBtn = document.createElement('button');
+                                readBtn.type = 'button';
+                                readBtn.className = 'btn-read' + (read ? ' done' : '');
+                                readBtn.textContent = read ? '✓ Letto' : 'Segna come letto';
+                                readBtn.addEventListener('click', function () {
+                                    readBtn.disabled = true;
+                                    var action = read ? 'annulla_lettura' : 'lettura';
+                                    if (read) {
+                                        state.readIds = state.readIds.filter(function (x) { return x !== k && x !== String(it.id || ''); });
+                                        it.letture = Math.max(0, Number(it.letture || 0) - 1);
+                                    } else {
+                                        state.readIds.push(k);
+                                        it.letture = Number(it.letture || 0) + 1;
+                                    }
+                                    safeSet(READ_KEY, state.readIds);
+                                    renderAvvisi();
+                                    postApi({ action: action, id_avviso: it.id || '', titolo: it.titolo || '' })
+                                        .then(function (res) {
+                                            if (res && res.ok && typeof res.letture === 'number') {
+                                                it.letture = res.letture;
+                                                renderAvvisi();
+                                            }
+                                        })
+                                        .catch(function () {});
+                                });
+                                actions.appendChild(readBtn);
+                            }
+
+                            var joinBox = null;
+                            if (showJoinBtn) {
+                                joinBox = document.createElement('div');
+                                joinBox.className = 'join-box hidden';
+
+                                if (existingJoin) {
+                                    var doneBadge = document.createElement('span');
+                                    doneBadge.className = 'badge emerald';
+                                    doneBadge.textContent = '✓ Adesione inviata: ' + existingJoin.nome_figlio + ' ' + existingJoin.cognome_figlio;
+                                    actions.appendChild(doneBadge);
+
+                                    var cancelJoinBtn = document.createElement('button');
+                                    cancelJoinBtn.type = 'button';
+                                    cancelJoinBtn.className = 'btn-cancel-join';
+                                    cancelJoinBtn.textContent = 'Annulla adesione';
+                                    actions.appendChild(cancelJoinBtn);
+
+                                    joinBox.classList.remove('hidden');
+                                    joinBox.innerHTML =
+                                        '<div class="join-status">Adesione attiva per <strong>' + escapeHtml(existingJoin.nome_figlio + ' ' + existingJoin.cognome_figlio) + '</strong>. Per inviarne una nuova su questo dispositivo devi prima annullarla.</div>' +
+                                        '<div class="join-msg hidden"></div>';
+
+                                    cancelJoinBtn.addEventListener('click', function () {
+                                        var msg = joinBox.querySelector('.join-msg');
+                                        msg.classList.remove('hidden', 'err');
+                                        msg.textContent = 'Annullamento in corso...';
+                                        cancelJoinBtn.disabled = true;
+
+                                        var idPerAnnullo = String(it.id || existingJoin.id_avviso || k).trim();
+
+                                        postApi({
+                                            action: 'annulla_adesione',
+                                            id_avviso: idPerAnnullo,
+                                            nome_figlio: existingJoin.nome_figlio,
+                                            cognome_figlio: existingJoin.cognome_figlio
+                                        })
+                                        .then(function (res) {
+                                            if (res && res.ok) {
+                                                clearJoin(it);
+                                                renderAvvisi();
+                                            } else {
+                                                cancelJoinBtn.disabled = false;
+                                                msg.classList.add('err');
+                                                msg.textContent = (res && res.error) || 'Errore durante l\'annullamento.';
+                                            }
+                                        })
+                                        .catch(function () {
+                                            cancelJoinBtn.disabled = false;
+                                            msg.classList.add('err');
+                                            msg.textContent = 'Errore di rete.';
+                                        });
+                                    });
+                                } else {
+                                    var joinBtn = document.createElement('button');
+                                    joinBtn.type = 'button';
+                                    joinBtn.className = 'btn-join';
+                                    joinBtn.textContent = 'Aderisco';
+                                    actions.appendChild(joinBtn);
+
+                                    joinBox.innerHTML =
+                                        '<div class="field-label">Adesione (nome e cognome del figlio)</div>' +
+                                        '<div class="filters-grid" style="margin-top:0;">' +
+                                            '<input type="text" class="input j-nome" placeholder="Nome figlio" required>' +
+                                            '<input type="text" class="input j-cognome" placeholder="Cognome figlio" required>' +
+                                        '</div>' +
+                                        '<input type="text" class="input j-note" placeholder="Nota facoltativa (es. arrivo 10 min dopo)">' +
+                                        '<div style="display:flex;gap:8px;align-items:center;">' +
+                                            '<button type="button" class="btn-join j-send">Invia adesione</button>' +
+                                            '<button type="button" class="btn-sm j-cancel">Annulla</button>' +
+                                        '</div>' +
+                                        '<div class="join-msg hidden"></div>';
+
+                                    joinBtn.addEventListener('click', function () { joinBox.classList.toggle('hidden'); });
+                                    joinBox.querySelector('.j-cancel').addEventListener('click', function () { joinBox.classList.add('hidden'); });
+                                    joinBox.querySelector('.j-send').addEventListener('click', function () {
+                                        var nome = joinBox.querySelector('.j-nome').value.trim();
+                                        var cognome = joinBox.querySelector('.j-cognome').value.trim();
+                                        var note = joinBox.querySelector('.j-note').value.trim();
+                                        var msg = joinBox.querySelector('.join-msg');
+                                        var sendBtn = joinBox.querySelector('.j-send');
+                                        msg.classList.remove('hidden', 'err');
+                                        if (!nome || !cognome) {
+                                            msg.classList.add('err');
+                                            msg.textContent = 'Inserisci nome e cognome del figlio.';
+                                            return;
+                                        }
+                                        msg.textContent = 'Invio in corso...';
+                                        sendBtn.disabled = true;
+
+                                        var idInvio = String(it.id || k).trim();
+
+                                        postApi({
+                                            action: 'adesione',
+                                            id_avviso: idInvio,
+                                            categoria: it.categoria || 'Tutti',
+                                            nome_figlio: nome,
+                                            cognome_figlio: cognome,
+                                            note: note
+                                        })
+                                        .then(function (res) {
+                                            if (res && res.ok) {
+                                                setJoin(it, { id_avviso: idInvio, nome_figlio: nome, cognome_figlio: cognome });
+                                                renderAvvisi();
+                                            } else {
+                                                sendBtn.disabled = false;
+                                                msg.classList.add('err');
+                                                msg.textContent = (res && res.error) || 'Errore durante l\'invio.';
+                                            }
+                                        })
+                                        .catch(function () {
+                                            sendBtn.disabled = false;
+                                            msg.classList.add('err');
+                                            msg.textContent = 'Errore di rete.';
+                                        });
+                                    });
+                                }
+                            }
+
+                            card.appendChild(meta);
+                            card.appendChild(title);
+                            card.appendChild(body);
+                            card.appendChild(actions);
+                            if (joinBox) card.appendChild(joinBox);
+                            listEl.appendChild(card);
+                        } catch (err) {}
+                    });
+                } catch (err) {}
+            }
+
+            document.addEventListener('click', function (e) {
+                var t = e.target;
+                if (!t || !t.closest) return;
+                if (t.closest('#btn-open-avvisi')) { showView('avvisi'); fetchAvvisi(false); return; }
+                if (t.closest('#btn-open-colloqui')) { showView('colloqui'); return; }
+                if (t.closest('#btn-refresh-avvisi')) { fetchAvvisi(true); return; }
+                if (t.closest('#btn-retry')) { fetchAvvisi(true); return; }
+                if (t.closest('[data-go-home]')) { showView('home'); }
+            });
+
+            ['filter-search', 'filter-categoria', 'filter-tipo', 'filter-unread', 'filter-archived'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener(id === 'filter-search' ? 'input' : 'change', renderAvvisi);
+            });
+        })();
+    </script>
+</body>
+</html>
